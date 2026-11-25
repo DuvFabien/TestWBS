@@ -1,23 +1,30 @@
 # Women Beyond Summits — site vitrine
 
-Site statique (HTML/CSS/JS, sans build) de l'asso de trail au féminin Women Beyond Summits.
+Site statique de l'association Women Beyond Summits (montagne, endurance et aventure au féminin).
+Arborescence et textes : « WBS_Arborescence_Detaillee_V2 » et « WBS_Textes_Site_Web_Final ».
 
-## Fichiers
+## Organisation
 
 | Fichier | Rôle |
 |---|---|
-| `public/index.html` | Page d'accueil (one-page : asso, pour qui, sorties, nous rejoindre) |
-| `public/sorties.js` | **Agenda** : la liste des sorties, seul fichier à toucher pour en annoncer une |
+| `site/content.mjs` | **Tous les textes**, le menu, le pied de page et la liste des partenaires |
+| `site/build.mjs` | Générateur : transforme `content.mjs` en pages HTML dans `public/` |
+| `public/agenda.js` | **Agenda** : les rendez-vous (sorties, stages, projections…). Les dates passées disparaissent seules |
+| `public/config.js` | Réglages : service du formulaire de contact, e-mail, liens HelloAsso |
 | `public/styles.css` | Styles et couleurs (identité tirée du dossard) |
-| `public/main.js` | Menu mobile + affichage de l'agenda |
-| `public/mentions-legales.html` | Mentions légales (champs en jaune à compléter) |
-| `public/favicon.svg` | Icône edelweiss |
+| `public/main.js` | Menus, affichage de l'agenda, formulaire de contact |
 
-## Déploiement — Cloudflare Pages
+Les fichiers `public/**/index.html` sont **générés** : ne pas les modifier à la main.
+Après un changement de texte : `node site/build.mjs`, puis commit/push.
 
-1. Cloudflare → Workers & Pages → Create → Pages → Connect to Git → ce repo
-2. Framework preset : **None** · Build command : *(vide)* · Output directory : `public`
-3. Chaque push sur `main` redéploie le site automatiquement.
+## Déploiement — Cloudflare
+
+Le dossier `public/` est servi tel quel, sans commande de build.
+
+- Workers : Deploy command `npx wrangler deploy` (config dans `wrangler.jsonc`, nom `testwbs`)
+- Pages : Build command vide, Output directory `public`
+
+Chaque push sur `main` redéploie le site.
 
 ## Palette
 
@@ -28,8 +35,3 @@ Site statique (HTML/CSS/JS, sans build) de l'asso de trail au féminin Women Bey
 | Terracotta | `#B05A3C` |
 | Olive | `#6D6C4D` |
 | Ocre | `#D29B2A` |
-
-### Variante Workers (parcours par défaut de Cloudflare)
-
-Build command : *(vide)* · Deploy command : `npx wrangler deploy` — la config est dans `wrangler.jsonc`
-(le nom du Worker doit être `testwbs`).
