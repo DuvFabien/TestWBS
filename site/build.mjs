@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, readdirSync, statSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { NAV, FOOTER_LINKS, PAGES, PARTNERS, INSTAGRAM } from "./content.mjs";
+import { NAV, FOOTER_LINKS, PAGES, PARTNERS, INSTAGRAM, CONTACT_EMAIL, PRESS } from "./content.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "public");
@@ -91,7 +91,26 @@ function section(s, page) {
         <h3>${esc(m.name)}</h3><p>${esc(m.role)}</p></article>`).join("")}</div>`);
 
     case "stats":
-      return wrap(`<div class="stats">${s.items.map((it) => `<div><strong>${esc(it.v)}</strong><span>${esc(it.l)}</span></div>`).join("")}</div>`);
+      return wrap(`<div class="stats">${s.items.map((it) => `<div><strong>${esc(it.v)}</strong><span>${esc(it.l)}</span></div>`).join("")}</div>` + buttons(s.buttons, "actions--center"));
+
+    case "names":
+      return wrap(head(s, dark) + `<div class="names">${s.groups.map((g) => `
+        <div class="names__group"><h3>${esc(g.h)}</h3><ul>${g.items.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>`).join("")}</div>`);
+
+    case "video": {
+      const frame = `<div class="video__frame"><iframe src="https://player.vimeo.com/video/${esc(s.vimeo)}?dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" title="${esc(s.videoTitle)}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+      if (!s.p) return wrap(head(s, dark) + `<div class="video video--solo">${frame}</div>` + buttons(s.buttons));
+      return wrap(`<div class="video"><div class="video__text">${head(s, dark)}<p>${esc(s.p)}</p>${buttons(s.buttons)}</div>${frame}</div>`);
+    }
+
+    case "press":
+      return wrap(head(s, dark) + `<div class="press">${PRESS.map((a) => `
+        <a class="press__item" href="${esc(a.href)}" target="_blank" rel="noopener">
+          <span class="press__type">${esc(a.type)}</span>
+          <span class="press__media">${esc(a.media)}</span>
+          <span class="press__title">${esc(a.titre)}</span>
+          <span class="press__go" aria-hidden="true">↗</span>
+        </a>`).join("")}</div>`);
 
     case "feature":
       return wrap(`<div class="feature">
@@ -105,19 +124,23 @@ function section(s, page) {
         </div></div>`);
 
     case "agenda":
-      return wrap(head(s, dark) + `<div class="agenda" data-agenda${s.types ? ` data-types="${s.types.join(",")}"` : ""}${s.limit ? ` data-limit="${s.limit}"` : ""}${s.filters ? " data-filters" : ""} data-empty="${esc(s.empty)}">
+      return wrap(head(s, dark) + `<div class="agenda" data-agenda${s.types ? ` data-types="${s.types.join(",")}"` : ""}${s.limit ? ` data-limit="${s.limit}"` : ""}${s.filters ? " data-filters" : ""}${s.view ? ` data-view="${s.view}"` : ""} data-empty="${esc(s.empty)}">
         <noscript><p class="empty">${esc(s.empty)}</p></noscript></div>` + buttons(s.buttons));
 
     case "partners": {
       const list = PARTNERS.filter((p) => p.group === s.group);
       const body = list.length
-        ? `<div class="partners">${list.map((p) => `<a class="partner" href="${esc(p.url || "#")}" target="_blank" rel="noopener">${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.nom)}">` : `<strong>${esc(p.nom)}</strong>`}${p.contribution ? `<span>${esc(p.contribution)}</span>` : ""}</a>`).join("")}</div>`
+        ? `<div class="partners">${list.map((p) => {
+            const tag = p.url ? "a" : "div";
+            const attrs = p.url ? ` href="${esc(p.url)}" target="_blank" rel="noopener"` : "";
+            return `<${tag} class="partner"${attrs}>${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.nom)}">` : `<strong class="partner__name">${esc(p.nom)}</strong>`}${p.contribution ? `<span>${esc(p.contribution)}</span>` : ""}</${tag}>`;
+          }).join("")}</div>`
         : `<p class="empty empty--small">Les premiers partenaires seront présentés ici.</p>`;
       return wrap(head(s, dark) + body);
     }
 
     case "contact":
-      return wrap(CONTACT_FORM);
+      return wrap(JOINDRE);
 
     case "raw":
       return `<section class="section section--raw">${s.html}</section>`;
@@ -127,42 +150,12 @@ function section(s, page) {
   }
 }
 
-const CONTACT_FORM = `
-<div class="contact">
-  <form class="form" id="contact-form" novalidate>
-    <div class="form__grid">
-      <label class="field"><span>Prénom et nom</span><input name="nom" autocomplete="name" required></label>
-      <label class="field"><span>Adresse e-mail</span><input name="email" type="email" autocomplete="email" required></label>
-    </div>
-    <label class="field"><span>Sujet de ta demande</span>
-      <select name="sujet" required>
-        <option value="activite">Participer à une activité</option>
-        <option value="benevole">Devenir bénévole</option>
-        <option value="intervention">Organiser une intervention</option>
-        <option value="projection">Proposer une projection</option>
-        <option value="partenariat">Partenariat</option>
-        <option value="presse">Presse</option>
-        <option value="autre">Autre demande</option>
-      </select>
-    </label>
-    <label class="field"><span>Ton message</span>
-      <textarea name="message" rows="7" required></textarea>
-      <small class="field__hint" data-hint="intervention projection">Pour une intervention, indique le public, le lieu et la période souhaitée.</small>
-    </label>
-    <label class="check"><input type="checkbox" name="newsletter" value="oui"><span>Je souhaite recevoir les actualités de Women Beyond Summits.</span></label>
-    <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="form__foot">
-      <button class="btn btn--primary" type="submit">Envoyer mon message</button>
-      <p class="form__status" role="status" aria-live="polite"></p>
-    </div>
-    <p class="form__legal">Tes données servent uniquement à te répondre. <a href="/confidentialite/">Confidentialité</a></p>
-  </form>
-  <aside class="contact__aside">
-    <h2>Garder le lien</h2>
-    <p>Retrouve également le collectif sur Instagram.</p>
-    ${btn({ label: "@womenbeyondsummits", href: INSTAGRAM, ext: true, light: true })}
-    <svg class="contact__ridge" aria-hidden="true"><use href="#ridge"/></svg>
-  </aside>
+const JOINDRE = `
+<div class="joindre">
+  ${CONTACT_EMAIL
+    ? `<a class="joindre__card" href="mailto:${esc(CONTACT_EMAIL)}"><span class="joindre__k">Par e-mail</span><strong>${esc(CONTACT_EMAIL)}</strong><span class="joindre__go">Écrire à WBS →</span></a>`
+    : `<div class="joindre__card"><span class="joindre__k">Par e-mail</span><strong>Adresse bientôt disponible</strong><span class="joindre__go">En attendant, écris-nous sur Instagram.</span></div>`}
+  <a class="joindre__card joindre__card--ig" href="${INSTAGRAM}" target="_blank" rel="noopener"><span class="joindre__k"><svg class="ico" aria-hidden="true"><use href="#ig"/></svg>Sur Instagram</span><strong>@womenbeyondsummits</strong><span class="joindre__go">Suivre et écrire en message privé →</span></a>
 </div>`;
 
 // ---------------------------------------------------------------- Gabarit
@@ -177,7 +170,7 @@ function navHTML(active) {
     </li>`;
   }).join("");
   return `<nav id="nav" class="nav" aria-label="Navigation principale"><ul class="nav__list">${items}</ul>
-    <a class="btn btn--cta nav__cta${active === "rejoindre" ? " is-active" : ""}" href="/rejoindre/">Rejoindre WBS</a></nav>`;
+    <a class="btn btn--cta nav__cta${active === "contact" ? " is-active" : ""}" href="/contact/">Joindre WBS</a></nav>`;
 }
 
 function pageHero(p) {
@@ -189,7 +182,7 @@ function pageHero(p) {
       <svg class="hero__ridge" aria-hidden="true"><use href="#ridge"/></svg>
       <p class="hero__lead">Zéro pression,<br>mais on vise les sommets.</p>
       <p class="hand">Ta prochaine aventure commence peut-être ici.</p>
-      <div class="actions actions--center">${btn({ label: "Découvrir les rendez-vous", href: "/agenda/" })}${btn({ label: "Rejoindre WBS", href: "/rejoindre/", ghost: true })}</div>
+      <div class="actions actions--center">${btn({ label: "Découvrir les rendez-vous", href: "/agenda/" })}${btn({ label: "Joindre WBS", href: "/contact/", ghost: true })}</div>
     </div>${WAVES()}
   </section>`;
   const crumbs = p.crumb ? `<nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a>${p.crumb.map((c, i) => i === p.crumb.length - 1 ? `<span aria-current="page">${esc(c)}</span>` : `<span>${esc(c)}</span>`).join("")}</nav>` : "";
@@ -272,7 +265,6 @@ ${ctaBand(p.cta, lastDark(p))}
     </div>
   </div>
 </footer>
-<script src="/config.js?v=${ASSET_V}"></script>
 <script src="/agenda.js?v=${ASSET_V}"></script>
 <script src="/main.js?v=${ASSET_V}"></script>
 </body>
@@ -282,12 +274,12 @@ ${ctaBand(p.cta, lastDark(p))}
 
 // ---------------------------------------------------------------- Écriture
 // Nettoie les anciennes pages générées (dossiers contenant un index.html), garde les assets.
-const KEEP = new Set(["styles.css", "main.js", "agenda.js", "config.js", "favicon.svg", "img"]);
+const KEEP = new Set(["styles.css", "main.js", "agenda.js", "favicon.svg", "img", "_redirects"]);
 for (const name of readdirSync(OUT)) {
   if (KEEP.has(name)) continue;
   const full = join(OUT, name);
   if (statSync(full).isDirectory() || name.endsWith(".html")) rmSync(full, { recursive: true, force: true });
-  else if (["sorties.js"].includes(name)) rmSync(full);
+  else if (["sorties.js", "config.js"].includes(name)) rmSync(full);
 }
 
 for (const p of PAGES) {

@@ -1,6 +1,5 @@
 (function () {
   "use strict";
-  var CFG = window.WBS_CONFIG || {};
   var mqDesktop = window.matchMedia("(min-width: 1001px)");
 
   function esc(s) {
@@ -46,26 +45,12 @@
 
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  // ------------------------------------------------------------ HelloAsso
-  document.querySelectorAll("[data-helloasso]").forEach(function (a) {
-    var url = a.getAttribute("data-helloasso") === "don" ? CFG.helloassoDon : CFG.helloassoAdhesion;
-    var soon = document.querySelector("[data-helloasso-soon]");
-    if (url) {
-      a.href = url; a.target = "_blank"; a.rel = "noopener";
-      if (soon) soon.hidden = true;
-    } else {
-      a.classList.add("is-disabled");
-      a.setAttribute("aria-disabled", "true");
-      a.addEventListener("click", function (e) { e.preventDefault(); });
-    }
-  });
-
   // ------------------------------------------------------------ Agenda
   var TYPES = {
     sortie: "Sortie", stage: "Stage", conference: "Conférence & talk",
-    projection: "Projection-débat", intervention: "Intervention", journee: "Journée engagée",
+    projection: "Projection-débat", intervention: "Intervention", journee: "Journée engagée", rencontre: "Rencontre",
   };
-  var STATUTS = { confirme: "Confirmé", complet: "Complet", annule: "Annulé", report: "Reporté" };
+  var STATUTS = { confirme: "Confirmé", complet: "Complet", annule: "Annulé", report: "Reporté", preparation: "En préparation" };
   var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   var JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
 
@@ -120,6 +105,41 @@
       "</article>";
   }
 
+  var MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  // Calendrier simple : une ligne par rendez-vous, regroupés par mois
+  function calendar(list) {
+    var html = "", current = "";
+    list.forEach(function (e) {
+      var key = e._d.getFullYear() + "-" + e._d.getMonth();
+      if (key !== current) {
+        if (current) html += "</ol>";
+        html += '<h3 class="cal__month">' + MOIS_LONG[e._d.getMonth()] + " " + e._d.getFullYear() + '</h3><ol class="cal">';
+        current = key;
+      }
+      var multi = e.fin && e.fin !== e.date;
+      var day = e._d.getDate() + (multi ? "–" + e._f.getDate() : "");
+      var dow = multi ? (e._f.getMonth() !== e._d.getMonth() ? "→ " + MOIS[e._f.getMonth()] : "") : JOURS[e._d.getDay()];
+      var meta = [];
+      if (e.horaires) meta.push(esc(e.horaires));
+      if (e.lieu) meta.push(esc(e.lieu));
+      if (e.niveau) meta.push(esc(e.niveau));
+      if (e.distance != null) meta.push(esc(e.distance) + " km" + (e.dplus != null ? " · " + esc(e.dplus) + " m D+" : ""));
+      if (e.intervenantes) meta.push("avec " + esc(e.intervenantes));
+      var link = "";
+      if (e.prive) link = '<span class="cal__muted">Réservé</span>';
+      else if (e.statut === "complet") link = '<span class="cal__muted">Complet</span>';
+      else if (e.statut !== "annule" && e.inscription) link = '<a class="cal__go" href="' + esc(e.inscription) + '" target="_blank" rel="noopener">S’inscrire →</a>';
+      html += '<li class="cal__row' + (e.statut === "annule" ? " is-cancelled" : "") + '">' +
+        '<span class="cal__date"><strong>' + day + "</strong><span>" + dow + "</span></span>" +
+        '<span class="cal__body"><span class="cal__tags"><span class="cal__type cal__type--' + esc(e.type) + '">' + esc(TYPES[e.type] || e.type) + "</span>" +
+          (STATUTS[e.statut] ? '<span class="cal__statut cal__statut--' + esc(e.statut) + '">' + STATUTS[e.statut] + "</span>" : "") + "</span>" +
+          '<span class="cal__title">' + esc(e.titre) + "</span>" +
+          (meta.length ? '<span class="cal__meta">' + meta.join(" · ") + "</span>" : "") + "</span>" +
+        link + "</li>";
+    });
+    return html + "</ol>";
+  }
+
   function emptyBox(msg) {
     return '<div class="empty"><svg aria-hidden="true"><use href="#edelweiss"/></svg>' +
       "<h3>Les prochaines dates arrivent bientôt</h3><p>" + esc(msg) + "</p>" +
@@ -136,6 +156,8 @@
     var empty = box.getAttribute("data-empty");
 
     if (!list.length) { box.innerHTML = emptyBox(empty); return; }
+
+    if (box.getAttribute("data-view") === "list") { box.innerHTML = calendar(list); return; }
 
     var html = "";
     var state = { type: "", niveau: "" };
@@ -175,56 +197,4 @@
     render();
   });
 
-  // ------------------------------------------------------------ Contact
-  var form = document.getElementById("contact-form");
-  if (form) {
-    var params = new URLSearchParams(location.search);
-    var sujet = params.get("sujet");
-    var select = form.elements.sujet;
-    if (sujet && select.querySelector('option[value="' + sujet + '"]')) select.value = sujet;
-    var hint = form.querySelector("[data-hint]");
-    function updHint() { hint.hidden = hint.getAttribute("data-hint").split(" ").indexOf(select.value) === -1; }
-    select.addEventListener("change", updHint); updHint();
-
-    var status = form.querySelector(".form__status");
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      if (form.elements.botcheck.value) return;
-      var data = {
-        nom: form.elements.nom.value.trim(),
-        email: form.elements.email.value.trim(),
-        sujet: select.options[select.selectedIndex].text,
-        message: form.elements.message.value.trim(),
-        newsletter: form.elements.newsletter.checked ? "oui" : "non",
-      };
-
-      if (CFG.formEndpoint) {
-        var payload = Object.assign({ subject: "[Site WBS] " + data.sujet, from_name: data.nom }, data);
-        if (CFG.formAccessKey) payload.access_key = CFG.formAccessKey;
-        status.textContent = "Envoi en cours…";
-        fetch(CFG.formEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(payload),
-        }).then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          form.reset(); updHint();
-          status.textContent = "Merci ! Ton message est bien parti, nous te répondons vite.";
-          status.className = "form__status is-ok";
-        }).catch(function () {
-          status.textContent = "L’envoi n’a pas fonctionné. Réessaie ou écris-nous sur Instagram.";
-          status.className = "form__status is-err";
-        });
-        return;
-      }
-      if (CFG.contactEmail) {
-        var body = data.message + "\n\n—\n" + data.nom + " · " + data.email + "\nActualités : " + data.newsletter;
-        location.href = "mailto:" + CFG.contactEmail + "?subject=" + encodeURIComponent("[Site WBS] " + data.sujet) + "&body=" + encodeURIComponent(body);
-        return;
-      }
-      status.innerHTML = 'Le formulaire sera actif très bientôt. En attendant, écris-nous sur <a href="https://www.instagram.com/womenbeyondsummits/" target="_blank" rel="noopener">Instagram</a>.';
-      status.className = "form__status is-err";
-    });
-  }
 })();

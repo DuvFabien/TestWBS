@@ -3,6 +3,24 @@
 // Après modification : `node site/build.mjs` régénère le dossier public/.
 
 export const INSTAGRAM = "https://www.instagram.com/womenbeyondsummits/";
+// Adresse e-mail de l'association (affichée sur la page « Joindre WBS »). Laisser vide tant qu'elle n'est pas fixée.
+export const CONTACT_EMAIL = "";
+
+export const FKT_URL = "https://fastestknowntime.com/fkt/gabriela-aramayo-grande-traversee-du-mercantour-2026-09-19";
+export const DELPHINE_INSTA = "https://share.google/kLb6wpuAWGffZQ6hv";
+export const TEASER_VIMEO = "1178825365";
+
+// Revue de presse (page Mercantour + Talks & actualités)
+export const PRESS = [
+  { media: "ici Côte d’Azur (Radio France)", type: "Interview radio", titre: "237 km à travers le Mercantour : l’incroyable exploit d’une Cannettane", href: "https://www.radiofrance.fr/ici/podcasts/ici-ca-marche-sur-la-cote-d-azur/237-km-a-travers-le-mercantour-l-incroyable-exploit-d-une-cannettane-7277040" },
+  { media: "La Bande à D+", type: "Podcast", titre: "Épisode du 12/11/2026 — séquence Wise avec Gabriela, vers 1 h 26", href: "https://podcast.ausha.co/la-bande-a-d-plus" },
+  { media: "France 3 Provence-Alpes-Côte d’Azur", type: "Article", titre: "« Une première trace, avec l’envie que d’autres femmes viennent un jour écrire la suivante »", href: "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/alpes-maritimes/menton/une-premiere-trace-avec-l-envie-que-d-autres-femmes-viennent-un-jour-ecrire-la-suivante-elle-fait-la-grande-traversee-du-mercantour-pour-l-exemple-3423212.html" },
+  { media: "Grasse Mat’", type: "Article · 03/10/2026", titre: "La Cannettane Gabriela Aramayo devient la première femme à établir un FKT", href: "https://grassemat.info/aux-dernieres-nouvelles/2026-10-03/la-cannettane-gabriela-aramayo-devient-la-premiere-femme-a-etablir-un-fkt/" },
+];
+
+// Soutiens de la Grande Traversée du Mercantour
+export const GTM_REFUGES = ["Hôte-Cime (Bousieyas)", "Refuge Dahu", "Refuge de Rabuons", "Refuge de Vens", "Refuge Questa", "Refuge de la Cougourde", "Refuge de la Madone de Fenestre", "Refuge des Merveilles"];
+export const GTM_BERGERS = ["Philippe, berger de Gialorgue", "Jean-Claude et son fils, bergers d’Isola"];
 
 // ---------------------------------------------------------------- Navigation
 export const NAV = [
@@ -14,6 +32,7 @@ export const NAV = [
       { label: "Mission, vision & valeurs", href: "/association/mission-vision-valeurs/" },
       { label: "Nos engagements", href: "/association/engagements/" },
       { label: "Cap 2026–2028", href: "/association/cap-2026-2028/" },
+      { label: "Nos partenaires", href: "/association/partenaires/" },
     ],
   },
   {
@@ -25,7 +44,6 @@ export const NAV = [
       { label: "Aventures & traversées", href: "/actions/aventures/" },
       { label: "Mercantour 2026", href: "/actions/mercantour-2026/", sub: true },
       { label: "Éducation & transmission", href: "/actions/education/" },
-      { label: "Actions solidaires", href: "/actions/actions-solidaires/" },
     ],
   },
   { label: "Agenda", key: "agenda", href: "/agenda/" },
@@ -38,21 +56,11 @@ export const NAV = [
       { label: "Talks & actualités", href: "/journal/actualites/" },
     ],
   },
-  {
-    label: "Nous soutenir", key: "soutenir", href: "/soutenir/",
-    children: [
-      { label: "Pourquoi nous soutenir", href: "/soutenir/" },
-      { label: "Devenir bénévole", href: "/soutenir/benevole/" },
-      { label: "Devenir partenaire", href: "/soutenir/partenaire/" },
-      { label: "Faire un don", href: "/soutenir/don/" },
-      { label: "Nos partenaires", href: "/soutenir/partenaires/" },
-      { label: "La collection WBS", href: "/soutenir/collection/" },
-    ],
-  },
+
 ];
 
 export const FOOTER_LINKS = [
-  { label: "Contact", href: "/contact/" },
+  { label: "Joindre WBS", href: "/contact/" },
   { label: "Presse", href: "/journal/actualites/#presse" },
   { label: "Documents associatifs", href: "/documents/" },
   { label: "Mentions légales", href: "/mentions-legales/" },
@@ -62,22 +70,22 @@ export const FOOTER_LINKS = [
 // Liens fréquents
 const L = {
   agenda: "/agenda/",
-  rejoindre: "/rejoindre/",
+  rejoindre: "/contact/",
   contact: "/contact/",
   actions: "/actions/",
   equipe: "/association/histoire-equipe/",
   engagements: "/association/engagements/",
-  benevole: "/soutenir/benevole/",
-  partenaire: "/soutenir/partenaire/",
-  don: "/soutenir/don/",
-  soutenir: "/soutenir/",
+  benevole: "/contact/",
+  partenaire: "/contact/",
+  don: "/contact/",
+  soutenir: "/contact/",
   aventures: "/actions/aventures/",
   mercantour: "/actions/mercantour-2026/",
   education: "/actions/education/",
   doc: "/journal/documentaire/",
   actus: "/journal/actualites/",
 };
-const c = (sujet) => `/contact/?sujet=${sujet}`;
+const c = () => "/contact/";
 
 // ---------------------------------------------------------------- Pages
 // Sections disponibles :
@@ -127,12 +135,12 @@ export const PAGES = [
           { h: "Coopération France–Italie", p: "Tisser des liens entre les deux versants des Alpes.", href: "/actions/cooperation-alpine/" },
           { h: "Environnement", p: "Sensibiliser à la fragilité des espaces naturels et encourager une pratique responsable.", href: "/actions/proteger-la-montagne/" },
           { h: "Documentaire & éducation", p: "Raconter les aventures humaines et aller à la rencontre des jeunes.", href: L.education },
-          { h: "Solidarité", p: "Utiliser le sport comme un moyen de mobilisation et d’entraide.", href: "/actions/actions-solidaires/" },
+          { h: "Solidarité", p: "Utiliser le sport comme un moyen de mobilisation et d’entraide.", href: L.engagements },
         ],
         buttons: [{ label: "Explorer nos engagements", href: L.engagements, ghost: true }] },
     ],
     cta: { title: "Et si on en parlait ?", text: "Une envie encore floue ou un projet déjà dessiné : nous serons heureuses de te lire.",
-      buttons: [{ label: "Rejoindre WBS", href: L.rejoindre }, { label: "Nous soutenir", href: L.soutenir, ghost: true }] },
+      buttons: [{ label: "Joindre WBS", href: L.contact }, { label: "Suivre @womenbeyondsummits", href: INSTAGRAM, ext: true, ghost: true }] },
   },
 
   // ================================================================ L'ASSOCIATION
@@ -152,6 +160,7 @@ export const PAGES = [
         { h: "Mission, vision & valeurs", p: "Oser sa propre aventure.", href: "/association/mission-vision-valeurs/" },
         { h: "Nos engagements", p: "Des aventures ancrées dans les Alpes.", href: L.engagements },
         { h: "Cap 2026–2028", p: "Le Mercantour était un début.", href: "/association/cap-2026-2028/" },
+        { h: "Nos partenaires", p: "À nos côtés pour faire avancer les projets.", href: "/association/partenaires/" },
       ] },
     ],
     cta: { buttons: [{ label: "Rencontrer l’équipe", href: L.equipe }, { label: "Explorer nos engagements", href: L.engagements, ghost: true }] },
@@ -170,12 +179,14 @@ export const PAGES = [
         { name: "Gabriela Aramayo", role: "Présidente" },
         { name: "Fanny", role: "Trésorière" },
         { name: "Mathilde", role: "Secrétaire" },
+        { name: "Carole", role: "Responsable communication" },
+        { name: "Fabien", role: "Webmaster" },
       ] },
       { kind: "rows", items: [
         { h: "Toutes celles et ceux qui font WBS", p: "Bénévoles, pacers, partenaires et proches : leurs contributions donnent vie aux aventures. Nous souhaitons faire grandir cette communauté et ouvrir de nouvelles possibilités à d’autres femmes." },
       ] },
     ],
-    cta: { buttons: [{ label: "Proposer mon aide", href: L.benevole }, { label: "Nous contacter", href: L.contact, ghost: true }] },
+    cta: { buttons: [{ label: "Joindre WBS", href: L.contact }, { label: "Nos partenaires", href: "/association/partenaires/", ghost: true }] },
   },
   {
     path: "/association/mission-vision-valeurs/", nav: "association",
@@ -215,7 +226,7 @@ export const PAGES = [
         { h: "Solidarité", p: "Utiliser le sport comme un moyen de mobilisation et d’entraide. Construire des actions avec des partenaires et rendre visibles les causes auxquelles elles contribuent." },
       ] },
     ],
-    cta: { buttons: [{ label: "Découvrir Éducation & transmission", href: L.education }, { label: "Soutenir WBS", href: L.soutenir, ghost: true }] },
+    cta: { buttons: [{ label: "Découvrir Éducation & transmission", href: L.education }, { label: "Nos partenaires", href: "/association/partenaires/", ghost: true }] },
   },
   {
     path: "/association/cap-2026-2028/", nav: "association",
@@ -230,6 +241,25 @@ export const PAGES = [
       ] },
     ],
     cta: { buttons: [{ label: "Suivre les prochains rendez-vous", href: L.agenda }] },
+  },
+  {
+    path: "/association/partenaires/", nav: "association",
+    crumb: ["L’association", "Nos partenaires"],
+    title: "À nos côtés pour faire avancer les projets",
+    lead: "Une aventure se construit avec des personnes et des structures qui choisissent d’y contribuer.",
+    sections: [
+      { kind: "prose", paras: [
+        "Marques, refuges, professionnels et acteurs locaux : chacun apporte une ressource, une compétence ou un accueil qui compte.",
+        "Cette page met à l’honneur nos partenaires et présente leur contribution aux projets de Women Beyond Summits.",
+      ] },
+      { kind: "partners", title: "Les partenaires qui nous accompagnent", group: "durable" },
+      { kind: "names", kicker: "Mercantour 2026", title: "Les soutiens de la traversée", lead: "Refuges et bergers ont accueilli, nourri et encouragé Gabriela tout au long de la Grande Traversée du Mercantour.", groups: [
+        { h: "Les refuges", items: GTM_REFUGES },
+        { h: "Les bergers", items: GTM_BERGERS },
+      ] },
+    ],
+    cta: { title: "Derrière chaque partenariat, une contribution concrète.", text: "Vous souhaitez soutenir un projet ou imaginer une action avec nous ? Parlons-en.",
+      buttons: [{ label: "Joindre WBS", href: L.contact }] },
   },
 
   // ================================================================ NOS ACTIONS
@@ -254,7 +284,6 @@ export const PAGES = [
         { h: "Conférences & rencontres", p: "Partager une aventure, ouvrir des possibles.", href: "/actions/conferences/" },
         { h: "Coopération alpine", p: "Les Alpes nous relient.", href: "/actions/cooperation-alpine/" },
         { h: "Sport féminin & santé", p: "Trouver sa place, écouter son corps.", href: "/actions/sport-feminin-sante/" },
-        { h: "Actions solidaires", p: "Faire de nos pas un élan pour les autres.", href: "/actions/actions-solidaires/" },
       ] },
     ],
     cta: { buttons: [{ label: "Voir l’Agenda", href: L.agenda }, { label: "Découvrir nos aventures", href: L.aventures, ghost: true }] },
@@ -311,12 +340,22 @@ export const PAGES = [
     title: "Une traversée. Le début d’une histoire.",
     lead: "Du Mercantour à WBS, une même envie : oser et donner envie d’oser.",
     sections: [
-      { kind: "stats", items: [{ v: "16–19", l: "septembre 2026" }, { v: "Entraunes → Menton", l: "Grande Traversée du Mercantour" }, { v: "21.09.2026", l: "1ʳᵉ référence féminine supported validée" }] },
+      { kind: "stats", items: [{ v: "16–19", l: "septembre 2026" }, { v: "Entraunes → Menton", l: "Grande Traversée du Mercantour" }, { v: "FKT", l: "1ʳᵉ référence féminine supported" }],
+        buttons: [{ label: "Voir le FKT officiel", href: FKT_URL, ext: true, light: true }] },
       { kind: "rows", items: [
         { h: "D’Entraunes à Menton", p: "Du 16 au 19 septembre 2026, Gabriela a parcouru la Grande Traversée du Mercantour avec une équipe d’assistance et de pacers. Cette aventure a établi la première référence féminine supported, validée le 21 septembre 2026." },
         { h: "Une aventure portée ensemble", p: "Les bénévoles, les accompagnantes et accompagnants, les refuges et les partenaires ont rendu cette traversée possible. Leurs présences et leurs gestes font pleinement partie de son histoire." },
         { h: "Ce que nous voulons transmettre", p: "Une aventure peut laisser bien plus que des souvenirs : l’envie de recommencer, la confiance d’oser et le désir de transmettre. C’est cet élan que WBS souhaite partager à travers les carnets et le documentaire Mercantour, autrement." },
       ] },
+      { kind: "names", kicker: "Merci", title: "Ils ont soutenu la traversée", groups: [
+        { h: "Les refuges", items: GTM_REFUGES },
+        { h: "Les bergers", items: GTM_BERGERS },
+      ] },
+      { kind: "video", dark: true, kicker: "Documentaire à venir", title: "Une traversée suivie par Delphine Danielou",
+        p: "La photographe et vidéaste Delphine Danielou a suivi la traversée de bout en bout. Elle prépare un documentaire sur cette aventure. En attendant, découvre le teaser « Pisse debout ! ».",
+        vimeo: TEASER_VIMEO, videoTitle: "Pisse debout ! — teaser",
+        buttons: [{ label: "Delphine Danielou sur Instagram", href: DELPHINE_INSTA, ext: true, light: true }, { label: "Le documentaire", href: L.doc, ghost: true }] },
+      { kind: "press", kicker: "Revue de presse", title: "Ils en parlent" },
       { kind: "agenda", title: "Assister à une projection", types: ["projection"], limit: 3,
         empty: "Les dates de projection du documentaire seront annoncées ici et dans l’Agenda." },
     ],
@@ -400,20 +439,6 @@ export const PAGES = [
     ],
     cta: { buttons: [{ label: "Proposer un thème", href: c("autre") }, { label: "Consulter l’Agenda", href: L.agenda, ghost: true }] },
   },
-  {
-    path: "/actions/actions-solidaires/", nav: "actions", status: "Envisagé · 2027",
-    crumb: ["Nos actions", "Actions solidaires"],
-    title: "Faire de nos pas un élan pour les autres",
-    lead: "Quand une aventure rassemble, elle peut aussi devenir une façon d’agir.",
-    sections: [
-      { kind: "rows", items: [
-        { h: "Notre intention", p: "Nous souhaitons construire des défis et des événements qui permettent de sensibiliser, de mobiliser et de soutenir des actions utiles avec des partenaires." },
-        { h: "Les projets à venir", p: "Un événement sportif solidaire figure dans notre programme prévisionnel 2027. Chaque initiative précisera la cause soutenue, les partenaires et les moyens de participer." },
-        { h: "Contribuer à sa façon", p: "Donner du temps, partager une compétence ou rejoindre un événement : plusieurs formes d’engagement pourront faire vivre ces projets. Nous partagerons leurs résultats et leurs enseignements." },
-      ] },
-    ],
-    cta: { buttons: [{ label: "Proposer mon aide", href: L.benevole }, { label: "Suivre les actualités", href: L.actus, ghost: true }] },
-  },
 
   // ================================================================ AGENDA
   {
@@ -422,14 +447,15 @@ export const PAGES = [
     title: "La prochaine rencontre est devant toi",
     lead: "Une sortie, un stage, une projection : trouve l’occasion de faire le premier pas.",
     sections: [
-      { kind: "agenda", id: "liste", filters: true,
+      { kind: "agenda", id: "liste", view: "list",
         empty: "Notre programme se prépare. En attendant sa publication, retrouve les nouvelles du collectif sur Instagram ou écris-nous pour nous faire part de tes envies." },
       { kind: "rows", items: [
+        { h: "Et ensuite ?", p: "Un run est prévu le 8 mars, puis d’autres en avril, mai, septembre et octobre 2027. Les dates et les lieux seront annoncés ici et sur Instagram." },
         { h: "Trouve le rendez-vous qui te ressemble", p: "L’Agenda rassemble les prochaines occasions de découvrir WBS, de pratiquer et de participer à ses actions. Chaque événement précise son public et ses conditions de participation." },
         { h: "Avant de nous rejoindre", p: "Consulte la date, le lieu, le niveau éventuel, le matériel et les modalités d’inscription. Tu as une question ? Contacte-nous avant de réserver ta place." },
       ] },
     ],
-    cta: { buttons: [{ label: "Suivre @womenbeyondsummits", href: INSTAGRAM, ext: true }, { label: "Poser une question", href: c("activite"), ghost: true }] },
+    cta: { buttons: [{ label: "Suivre @womenbeyondsummits", href: INSTAGRAM, ext: true }, { label: "Joindre WBS", href: L.contact, ghost: true }] },
   },
 
   // ================================================================ JOURNAL
@@ -459,9 +485,12 @@ export const PAGES = [
     sections: [
       { kind: "rows", items: [
         { h: "Une aventure humaine en montagne", p: "Le documentaire de Delphine Danielou prolonge le projet Mercantour 2026. Il raconte une aventure féminine et collective dans les paysages du Mercantour et des Alpes du Sud." },
+        { h: "Le regard de Delphine Danielou", p: "Photographe et vidéaste, Delphine a suivi toute la traversée. Le film est en cours de préparation ; un premier teaser, « Pisse debout ! », est déjà disponible." },
         { h: "Du terrain à la rencontre", p: "Nous souhaitons faire vivre le film à travers des projections et des échanges autour du sport féminin, des territoires et de notre relation à la montagne." },
         { h: "Suivre le projet", p: "Les nouvelles du documentaire, les extraits disponibles et les dates de projection seront partagés ici et dans l’Agenda. Tu souhaites accueillir une projection-débat ? Écris-nous." },
       ] },
+      { kind: "video", vimeo: TEASER_VIMEO, videoTitle: "Pisse debout ! — teaser", title: "Le teaser",
+        buttons: [{ label: "Delphine Danielou sur Instagram", href: DELPHINE_INSTA, ext: true }] },
       { kind: "agenda", title: "Prochaines projections", types: ["projection"], limit: 3,
         empty: "Les dates de projection seront annoncées ici dès qu’elles seront confirmées." },
     ],
@@ -478,174 +507,18 @@ export const PAGES = [
         { id: "actualites", h: "Actualités de l’association", p: "Nouveaux projets, rencontres et bilans : nous partageons ici ce qui fait avancer WBS et les prochaines occasions de participer." },
         { id: "presse", h: "On parle de nous", p: "Articles, interviews et reportages donnent d’autres regards sur nos aventures. Tu es journaliste ou tu prépares un sujet ? Contacte-nous pour échanger." },
       ] },
+      { kind: "press", title: "Revue de presse" },
     ],
     cta: { buttons: [{ label: "Suivre les actualités", href: INSTAGRAM, ext: true }, { label: "Contacter WBS", href: c("presse"), ghost: true }] },
   },
 
-  // ================================================================ NOUS SOUTENIR
-  {
-    path: "/soutenir/", nav: "soutenir",
-    crumb: ["Nous soutenir"],
-    title: "Ensemble, ouvrons de nouveaux chemins aux femmes.",
-    lead: "Une première sortie en montagne. Une rencontre qui donne confiance. Une aventure que l’on n’aurait jamais imaginé entreprendre.",
-    sections: [
-      { kind: "prose", paras: [
-        "Chez Women Beyond Summits, nous croyons que ces premiers pas peuvent ouvrir de nouveaux horizons. Nous voulons permettre à davantage de femmes de découvrir la montagne, de progresser et d’oser leurs propres projets, entourées d’un collectif qui les encourage.",
-        "Notre aventure fondatrice dans le Mercantour nous l’a montré : derrière une traversée, il y a bien plus qu’une personne qui avance. Il y a celles et ceux qui préparent, accompagnent, accueillent, rassurent et transmettent.",
-        "Aujourd’hui, nous souhaitons prolonger cet élan. Votre temps, vos compétences, votre matériel ou votre soutien financier peuvent nous aider à le faire grandir.",
-      ], buttons: [{ label: "Devenir bénévole", href: L.benevole }, { label: "Devenir partenaire", href: L.partenaire, ghost: true }, { label: "Faire un don", href: L.don, ghost: true }] },
-      { kind: "list", title: "Ce que votre soutien rend possible", items: [
-        { h: "Encourager la pratique féminine", p: "à travers des sorties, des stages et des rencontres pour découvrir, apprendre et prendre confiance." },
-        { h: "Faire émerger de nouvelles aventures", p: "en aidant les femmes à passer de l’envie à la réalisation de leurs projets." },
-        { h: "Partager des récits qui ouvrent les possibles", p: "avec le documentaire Mercantour, des conférences et des rencontres." },
-        { h: "Transmettre aux jeunes générations", p: "en développant des interventions autour du sport, du dépassement de soi, de l’entraide et des traces que nous laissons en montagne." },
-        { h: "Faire vivre les liens avec les territoires", p: "les refuges et les acteurs des vallées françaises et italiennes." },
-      ], outro: "Notre ambition : que chaque aventure vécue donne à d’autres l’envie d’oser à leur tour." },
-      { kind: "cards", title: "Choisir sa façon de contribuer", items: [
-        { h: "Devenir bénévole", p: "Votre place dans l’aventure peut commencer ici.", href: L.benevole },
-        { h: "Devenir partenaire", p: "Des engagements qui prennent vie sur le terrain.", href: L.partenaire },
-        { h: "Faire un don", p: "Aidez une envie à devenir un premier pas.", href: L.don },
-        { h: "Nos partenaires", p: "À nos côtés pour faire avancer les projets.", href: "/soutenir/partenaires/" },
-        { h: "La collection WBS", p: "Porter WBS, faire grandir l’aventure.", href: "/soutenir/collection/" },
-      ] },
-    ],
-    cta: { title: "Et si nous ouvrions la suite ensemble ?", text: "Vous avez du temps, une idée, une compétence ou l’envie de soutenir un projet ? Faisons connaissance.",
-      buttons: [{ label: "Rejoindre WBS", href: L.rejoindre }, { label: "Proposer mon aide", href: L.benevole, ghost: true }, { label: "Devenir partenaire", href: L.partenaire, ghost: true }] },
-  },
-  {
-    path: "/soutenir/benevole/", nav: "soutenir",
-    crumb: ["Nous soutenir", "Devenir bénévole"],
-    title: "Votre place dans l’aventure peut commencer ici.",
-    lead: "Vous aimez la montagne, vous avez envie de rencontrer des personnes engagées ou de contribuer à un projet qui a du sens ?",
-    sections: [
-      { kind: "prose", paras: ["Vous pouvez nous rejoindre avec ce que vous savez faire, ce que vous aimez et le temps dont vous disposez. Une aide ponctuelle compte autant qu’un engagement régulier."] },
-      { kind: "cards", title: "Comment nous aider ?", items: [
-        { h: "Donner vie aux événements", p: "Préparer une rencontre, accueillir le public, aider à l’installation ou contribuer à l’organisation d’une conférence ou d’une projection." },
-        { h: "Soutenir les projets sur le terrain", p: "Participer à la préparation et à la logistique d’une aventure, en fonction des besoins et des compétences nécessaires." },
-        { h: "Faire connaître WBS", p: "Photographier, filmer, écrire, traduire, créer des supports ou nous aider à partager les actualités de l’association." },
-        { h: "Partager votre expérience", p: "Proposer un témoignage, une compétence ou une idée d’atelier autour de la montagne, de la pratique féminine ou de l’environnement." },
-        { h: "Aider l’association à grandir", p: "Contribuer à la recherche de partenaires, aux demandes de financement ou au suivi administratif." },
-      ] },
-      { kind: "prose", title: "Un engagement à votre mesure", paras: [
-        "Nous échangeons avec vous pour trouver une mission adaptée à vos envies, à vos disponibilités et aux besoins de l’association. Les missions nécessitant des compétences particulières sont définies avec les personnes concernées.",
-        "Femmes et hommes, vous êtes les bienvenus pour contribuer à une montagne où les femmes se sentent légitimes, soutenues et libres d’entreprendre.",
-      ] },
-    ],
-    cta: { title: "Proposer mon aide", text: "Dites-nous ce qui vous motive, ce que vous aimeriez apporter et vos disponibilités. Construisons la suite ensemble.",
-      buttons: [{ label: "Proposer mon aide", href: c("benevole") }],
-      note: { text: "Vous souhaitez surtout participer aux sorties et rencontrer d’autres femmes ?", label: "Rejoindre WBS", href: L.rejoindre } },
-  },
-  {
-    path: "/soutenir/partenaire/", nav: "soutenir",
-    crumb: ["Nous soutenir", "Devenir partenaire"],
-    title: "Des engagements qui prennent vie sur le terrain.",
-    lead: "Vous êtes une marque, une entreprise, un refuge ou un acteur du territoire ? Vous souhaitez encourager la pratique sportive féminine, soutenir la transmission ou contribuer à une relation plus attentive à la montagne ?",
-    sections: [
-      { kind: "prose", paras: [
-        "Women Beyond Summits vous propose de construire une collaboration autour de projets concrets, avec des objectifs partagés et une contribution clairement définie.",
-        "Notre association est née d’une aventure sportive dans le Mercantour et de la force du collectif qui l’a rendue possible. Nous voulons désormais faire de cette expérience un point de départ pour d’autres femmes.",
-      ] },
-      { kind: "rows", title: "Pourquoi nous rejoindre ?", items: [
-        { h: "Accompagner les femmes dans leur pratique", p: "Contribuez à des occasions de découvrir, d’apprendre et de prendre confiance, en tenant compte des besoins exprimés par les participantes." },
-        { h: "Rencontrer les pratiquantes et leurs réalités", p: "Lors de sorties, de stages ou de rencontres convenus ensemble, créez un dialogue autour de leurs usages, de leurs attentes et de leurs expériences." },
-        { h: "Soutenir des récits incarnés", p: "Associez votre engagement à des histoires de femmes, d’entraide et de montagne, racontées à travers nos aventures, nos portraits, nos rencontres et le projet documentaire." },
-        { h: "Vous engager auprès des territoires", p: "Participez à des projets qui valorisent les vallées, les refuges, les savoir-faire locaux et les liens entre les versants français et italiens." },
-        { h: "Suivre les résultats de votre contribution", p: "Nous définissons ensemble ce que votre soutien doit permettre et les éléments qui serviront à en rendre compte : actions réalisées, participation, retours d’expérience ou contenus produits." },
-      ] },
-      { kind: "cards", dark: true, title: "Construisons un partenariat qui vous ressemble", items: [
-        { h: "Soutenir un projet", p: "Contribuez au financement d’un stage, d’une aventure, du documentaire ou d’une action de transmission, selon les besoins et le calendrier du projet." },
-        { h: "Apporter du matériel ou des services", p: "Équipement, transport, hébergement, accueil, impression ou moyens techniques : votre contribution peut lever un obstacle concret à la réalisation d’une action." },
-        { h: "Partager une expertise", p: "Mobilisez vos compétences en communication, production audiovisuelle, organisation ou dans un autre domaine utile à l’association." },
-        { h: "Imaginer une action commune", p: "Construisons une rencontre, un atelier ou une initiative autour de la pratique féminine, de la confiance en soi ou du respect des milieux montagnards." },
-      ] },
-      { kind: "prose", title: "Une collaboration claire, dès le départ", paras: [
-        "Chaque partenariat précise le projet soutenu, les contributions de chacun, le calendrier et les modalités de valorisation.",
-        "Selon l’accord et les moyens disponibles, cette valorisation peut comprendre une présentation sur notre site, des contenus dédiés, une présence lors d’un événement ou des échanges avec les participantes volontaires.",
-        "Nous privilégions des collaborations cohérentes avec nos valeurs : Liberté · Joie · Audace · Justesse, dans le respect des personnes et des lieux qui nous accueillent.",
-      ] },
-    ],
-    cta: { title: "Parlons-en", text: "Vous avez une idée ou souhaitez découvrir nos besoins ? Parlons-en.",
-      buttons: [{ label: "Échanger sur un partenariat", href: c("partenariat") }] },
-  },
-  {
-    path: "/soutenir/don/", nav: "soutenir", status: "Bientôt disponible",
-    crumb: ["Nous soutenir", "Faire un don"],
-    title: "Aidez une envie à devenir un premier pas.",
-    lead: "Votre don soutient le développement de Women Beyond Summits et des projets qui donnent aux femmes davantage d’occasions de pratiquer, de se rencontrer et d’oser.",
-    sections: [
-      { kind: "prose", paras: ["Il peut contribuer à l’organisation de nos actions, à la préparation d’aventures collectives, à la transmission auprès des jeunes ou au projet documentaire Mercantour et à sa diffusion."] },
-      { kind: "rows", items: [
-        { h: "Pourquoi donner ?", p: "Parce qu’une rencontre peut faire naître un projet. Parce qu’un récit peut aider à se sentir capable. Parce que l’entraide peut permettre de franchir un cap. Quel que soit son montant, votre contribution nous aide à construire la suite." },
-        { h: "Savoir ce que votre soutien permet", p: "Pour chaque collecte dédiée à un projet, nous présentons son objectif, les besoins à financer et l’utilisation prévue des fonds. Nous partageons ensuite les avancées et le bilan de l’action. Les dons sans affectation particulière contribuent aux missions et au fonctionnement de l’association, selon les priorités définies par son bureau." },
-      ] },
-      { kind: "raw", html: `<div class="wrap don-box"><a class="btn btn--primary" data-helloasso="don" href="/contact/?sujet=autre">Faire un don via HelloAsso</a><p class="don-box__soon" data-helloasso-soon>Le dispositif de don en ligne arrive bientôt.</p><p>Vous préférez contribuer par virement ? <a href="/contact/?sujet=autre">Contactez-nous</a> pour obtenir les coordonnées bancaires de l’association.</p></div>` },
-      { kind: "prose", title: "Vous pouvez aussi nous aider en parlant de WBS", paras: ["Partager une action, faire découvrir nos récits ou nous mettre en relation avec un futur partenaire peut ouvrir de nouvelles portes."] },
-    ],
-    cta: { buttons: [{ label: "Devenir bénévole", href: L.benevole }, { label: "Devenir partenaire", href: L.partenaire, ghost: true }] },
-  },
-  {
-    path: "/soutenir/partenaires/", nav: "soutenir",
-    crumb: ["Nous soutenir", "Nos partenaires"],
-    title: "À nos côtés pour faire avancer les projets.",
-    lead: "Une aventure se construit avec des personnes et des structures qui choisissent d’y contribuer.",
-    sections: [
-      { kind: "prose", paras: [
-        "Marques, refuges, professionnels et acteurs locaux : chacun apporte une ressource, une compétence ou un accueil qui compte.",
-        "Cette page met à l’honneur nos partenaires et présente leur contribution aux projets de Women Beyond Summits.",
-      ] },
-      { kind: "partners", title: "Les partenaires qui nous accompagnent dans la durée", lead: "Découvrez les structures engagées à nos côtés pour développer les actions de l’association.", group: "durable" },
-      { kind: "partners", title: "Les soutiens de nos projets", lead: "Retrouvez celles et ceux qui contribuent à une aventure, à un événement ou à une action particulière.", group: "projet" },
-    ],
-    cta: { title: "Derrière chaque partenariat, une contribution concrète.", text: "Et une histoire à partager.",
-      buttons: [{ label: "Devenir partenaire à votre tour", href: L.partenaire }] },
-  },
-  {
-    path: "/soutenir/collection/", nav: "soutenir", status: "En préparation",
-    crumb: ["Nous soutenir", "La collection WBS"],
-    title: "Porter WBS, faire grandir l’aventure",
-    lead: "Des objets et, demain, des vêtements pour prolonger l’esprit du collectif.",
-    sections: [
-      { kind: "rows", items: [
-        { h: "Un signe de ralliement", p: "Sur les sentiers ou dans la vie de tous les jours, nous imaginons une collection aux couleurs de WBS. Une façon de garder l’aventure près de soi et de faire connaître l’association." },
-        { h: "Une collection qui se prépare", p: "Nous souhaitons commencer par des goodies et des accessoires, puis développer à terme des vêtements de sport et lifestyle. Les premières pièces, leur disponibilité et leurs prix seront annoncés au lancement." },
-        { h: "Un achat qui contribue", p: "Les fonds dégagés par les ventes, après les coûts de production et de fonctionnement, contribueront à financer les actions de l’association : pratique féminine, transmission et projets en montagne." },
-      ] },
-      { kind: "cards", kicker: "Notre intention", title: "Des pièces qui ont du sens",
-        lead: "Une collection à construire avec la même attention que nos aventures.", items: [
-        { h: "Choisir ce qui sera utile", p: "Nous voulons imaginer des pièces que l’on ait envie d’utiliser et de porter. Les premiers formats et les quantités restent à définir, avec la possibilité d’avancer par petites séries ou précommandes." },
-        { h: "Expliquer nos choix", p: "Avant chaque lancement, nous souhaitons partager les informations disponibles sur les matières, la fabrication et l’entretien. Ces choix accompagneront le développement de la collection." },
-        { h: "Soutenir le projet collectif", p: "La collection a vocation à créer une ressource pour WBS. Nous partagerons la contribution des ventes à la vie de l’association et aux actions qu’elles permettent de soutenir." },
-      ] },
-    ],
-    cta: { buttons: [{ label: "Être informée du lancement", href: c("autre") }, { label: "Partager mes envies", href: c("autre"), ghost: true }] },
-  },
 
-  // ================================================================ REJOINDRE
-  {
-    path: "/rejoindre/", nav: "rejoindre",
-    crumb: ["Rejoindre WBS"],
-    title: "Ton prochain pas peut commencer avec nous",
-    lead: "Pas besoin d’avoir un sommet en tête. Une envie suffit pour engager la conversation.",
-    sections: [
-      { kind: "cards", kicker: "Pour qui ?", title: "Où que tu en sois, il y a un chemin",
-        lead: "Tu n’as pas besoin d’avoir déjà tout osé pour commencer.", items: [
-        { h: "Tu débutes ?", p: "Le premier sentier peut impressionner. Tu as le droit de poser des questions, de commencer petit et de chercher tes repères. Nos formats découverte ont vocation à t’accompagner dans ce premier pas, avec des exigences clairement annoncées." },
-        { h: "Tu pratiques déjà ?", p: "Tu cherches des partenaires, plus de dénivelé ou une nouvelle aventure ? Viens partager ton expérience et découvrir les projets du collectif." },
-        { h: "Tu veux transmettre ou contribuer ?", p: "Tu peux aussi participer à WBS en donnant du temps, en partageant une compétence ou en proposant une intervention. L’aventure rassemble bien au-delà des kilomètres." },
-      ], buttons: [{ label: "Échanger avec nous", href: L.contact }, { label: "Découvrir nos actions", href: L.actions, ghost: true }] },
-      { kind: "steps", sand: true, kicker: "Comment participer ?", title: "Trois étapes pour commencer", items: [
-        { h: "Dis-nous où tu en es", p: "Tu débutes, tu pratiques déjà ou tu prépares une aventure ? Partage tes envies et tes questions pour que nous puissions t’orienter vers un rendez-vous adapté.", link: { label: "Écrire à WBS", href: c("activite") } },
-        { h: "Découvre le collectif", p: "Consulte les événements confirmés et leurs conditions de participation. Une sortie ou une rencontre peut être l’occasion de faire connaissance avec WBS.", link: { label: "Voir l’Agenda", href: L.agenda } },
-        { h: "L’adhésion se prépare", p: "Les modalités d’adhésion seront communiquées ici dès leur ouverture. En attendant, tu peux suivre nos actualités et nous contacter pour participer à la vie du projet.", link: { label: "Suivre Instagram", href: INSTAGRAM, ext: true } },
-      ] },
-    ],
-    cta: { buttons: [{ label: "Écrire à WBS", href: c("activite") }, { label: "Voir l’Agenda", href: L.agenda, ghost: true }, { label: "Suivre Instagram", href: INSTAGRAM, ext: true, ghost: true }] },
-  },
 
   // ================================================================ CONTACT
   {
-    path: "/contact/", nav: null,
-    crumb: ["Contact"],
+    path: "/contact/", nav: "contact",
+    crumb: ["Joindre WBS"],
+    metaTitle: "Joindre WBS — Women Beyond Summits",
     title: "Et si on en parlait ?",
     lead: "Une envie encore floue ou un projet déjà dessiné : nous serons heureuses de te lire.",
     sections: [{ kind: "contact" }],
@@ -676,7 +549,7 @@ export const PAGES = [
   <p>Siège social : <span class="todo">adresse à compléter</span></p>
   <p>N° RNA : <span class="todo">à compléter</span></p>
   <p>Directrice de la publication : Gabriela Aramayo, présidente.</p>
-  <p>Contact : <a href="/contact/">formulaire de contact</a></p>
+  <p>Contact : <a href="/contact/">page Joindre WBS</a></p>
   <h2>Hébergement</h2>
   <p>Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis — cloudflare.com</p>
   <h2>Propriété intellectuelle</h2>
@@ -694,15 +567,11 @@ export const PAGES = [
   <h2>Responsable du traitement</h2>
   <p>Women Beyond Summits, association loi 1901, représentée par sa présidente. Siège : <span class="todo">adresse à compléter</span>.</p>
   <h2>Données collectées</h2>
-  <p>Le site ne dépose aucun cookie de suivi ni de mesure d’audience. Seules les informations que tu saisis dans le formulaire de contact sont collectées : prénom et nom, adresse e-mail, sujet et message.</p>
-  <h2>Finalités</h2>
-  <p>Ces données servent uniquement à répondre à ta demande. Si tu as coché l’option correspondante, ton adresse e-mail est aussi utilisée pour t’envoyer les actualités de l’association ; tu peux te désinscrire à tout moment.</p>
-  <h2>Durée de conservation</h2>
-  <p><span class="todo">À valider par le bureau</span> — proposition : 3 ans après le dernier échange.</p>
+  <p>Le site ne dépose aucun cookie de suivi ni de mesure d’audience et ne contient aucun formulaire. Si tu nous écris par e-mail, ton message sert uniquement à te répondre.</p>
   <h2>Prestataires</h2>
-  <p>Hébergement : Cloudflare. Traitement du formulaire : <span class="todo">service à préciser</span>. Les polices de caractères sont chargées depuis Google Fonts, ce qui transmet ton adresse IP à Google lors de l’affichage des pages.</p>
+  <p>Hébergement : Cloudflare. Les polices de caractères sont chargées depuis Google Fonts, ce qui transmet ton adresse IP à Google lors de l’affichage des pages. La vidéo du teaser est hébergée par Vimeo et chargée en mode « ne pas suivre ».</p>
   <h2>Tes droits</h2>
-  <p>Tu disposes d’un droit d’accès, de rectification, d’effacement et d’opposition sur tes données. Pour l’exercer, écris-nous via le <a href="/contact/">formulaire de contact</a>. Tu peux aussi saisir la CNIL (cnil.fr).</p>
+  <p>Tu disposes d’un droit d’accès, de rectification, d’effacement et d’opposition sur tes données. Pour l’exercer, écris-nous via le <a href="/contact/">page Joindre WBS</a>. Tu peux aussi saisir la CNIL (cnil.fr).</p>
 </div>` }],
   },
 ];
@@ -710,4 +579,9 @@ export const PAGES = [
 // ---------------------------------------------------------------- Partenaires
 // Ajouter un partenaire : { nom, group: "durable" | "projet", logo: "/img/partenaires/xxx.svg", url, contribution }
 // (uniquement avec logo autorisé)
-export const PARTNERS = [];
+export const PARTNERS = [
+  { nom: "Wise", group: "durable", contribution: "Gabriela, notre présidente, est ambassadrice de la marque." },
+  { nom: "Golum", group: "durable", contribution: "Gabriela, notre présidente, est ambassadrice de la marque." },
+  { nom: "Maurten", group: "durable", contribution: "20 % de réduction pour les membres de WBS jusqu’en juin 2027." },
+  { nom: "Refuge Dahu", group: "durable", contribution: "Beppe et Giorgia ont soutenu la Grande Traversée du Mercantour (nourriture et vêtements), Beppe en tant que pacer. Futur lieu de nos stages." },
+];

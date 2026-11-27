@@ -1,0 +1,6 @@
+/rejoindre/ /contact/ 301
+/rejoindre /contact/ 301
+/soutenir/partenaires/ /association/partenaires/ 301
+/soutenir/* /contact/ 301
+/soutenir /contact/ 301
+/actions/actions-solidaires/ /actions/ 301
