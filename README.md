@@ -7,12 +7,11 @@ Arborescence et textes : « WBS_Arborescence_Detaillee_V2 » et « WBS_Textes_Si
 
 | Fichier | Rôle |
 |---|---|
-| `site/content.mjs` | **Tous les textes**, le menu, le pied de page et la liste des partenaires |
+| `site/content.mjs` | **Tous les textes**, le menu, le pied de page, les partenaires, la presse et l'e-mail de contact |
 | `site/build.mjs` | Générateur : transforme `content.mjs` en pages HTML dans `public/` |
 | `public/agenda.js` | **Agenda** : les rendez-vous (sorties, stages, projections…). Les dates passées disparaissent seules |
-| `public/config.js` | Réglages : service du formulaire de contact, e-mail, liens HelloAsso |
 | `public/styles.css` | Styles et couleurs (identité tirée du dossard) |
-| `public/main.js` | Menus, affichage de l'agenda, formulaire de contact |
+| `public/main.js` | Menus et affichage de l'agenda |
 
 Photos : originaux dans `site/photos-src/` (non versionnés), liste et textes alternatifs dans `site/photos.py`. `python3 site/photos.py` crée les versions web (WebP + JPEG, sans métadonnées) dans `public/img/photos/`.
 
