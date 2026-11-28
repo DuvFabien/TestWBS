@@ -1,0 +1,167 @@
+{
+  "gaby-portrait": {
+    "w": 2576,
+    "h": 1718,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "Portrait de profil de Gabriela en montagne, lunettes relevées sur la tête",
+    "credit": "Delphine Danielou"
+  },
+  "arrivee-menton": {
+    "w": 4096,
+    "h": 2732,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "L’équipe d’assistance et les pacers réunis à l’arrivée à Menton",
+    "credit": "Delphine Danielou"
+  },
+  "vallon": {
+    "w": 2576,
+    "h": 1718,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "Vallons et forêts du Mercantour sous un ciel nuageux",
+    "credit": "Delphine Danielou"
+  },
+  "vallon-vertical": {
+    "w": 1718,
+    "h": 2576,
+    "widths": [
+      640,
+      1280,
+      1718
+    ],
+    "alt": "Crêtes et alpages du Mercantour baignés de soleil",
+    "credit": "Delphine Danielou"
+  },
+  "arrivee-cocteau": {
+    "w": 2576,
+    "h": 1717,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "Gabriela, mains sur les hanches, devant le musée Jean Cocteau à Menton",
+    "credit": "Delphine Danielou"
+  },
+  "gaby-course": {
+    "w": 1718,
+    "h": 2576,
+    "widths": [
+      640,
+      1280,
+      1718
+    ],
+    "alt": "Gabriela court dans les hautes herbes au coucher du soleil",
+    "credit": "Delphine Danielou"
+  },
+  "cretes": {
+    "w": 2576,
+    "h": 1718,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "Crêtes déchiquetées du Mercantour sous un ciel d’orage",
+    "credit": "Delphine Danielou"
+  },
+  "lac": {
+    "w": 2576,
+    "h": 1718,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "Lac de montagne aux eaux sombres, un refuge niché au pied des sommets",
+    "credit": "Delphine Danielou"
+  },
+  "pancarte": {
+    "w": 1718,
+    "h": 2576,
+    "widths": [
+      640,
+      1280,
+      1718
+    ],
+    "alt": "Pancarte dessinée à la main : « Gaby, Titan du Mercantour »",
+    "credit": "Delphine Danielou"
+  },
+  "drapeaux": {
+    "w": 1718,
+    "h": 2576,
+    "widths": [
+      640,
+      1280,
+      1718
+    ],
+    "alt": "Drapeaux italien et occitan accrochés à un refuge",
+    "credit": "Delphine Danielou"
+  },
+  "chamois": {
+    "w": 2576,
+    "h": 1718,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "Trois chamois dans un pierrier, dans la brume",
+    "credit": "Delphine Danielou"
+  },
+  "trio": {
+    "w": 4096,
+    "h": 2732,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "Trois femmes souriantes, enlacées, pendant le tournage du documentaire",
+    "credit": "Delphine Danielou"
+  },
+  "gaby-vallee": {
+    "w": 4000,
+    "h": 2668,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "Gabriela de dos, face aux sommets éclairés par le soleil couchant",
+    "credit": "Delphine Danielou"
+  },
+  "torrent": {
+    "w": 2732,
+    "h": 4096,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "Torrent caillouteux entre les mélèzes",
+    "credit": "Delphine Danielou"
+  },
+  "refuge": {
+    "w": 4096,
+    "h": 2732,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "alt": "Intérieur chaleureux d’un refuge, comptoir décoré",
+    "credit": "Delphine Danielou"
+  }
+}

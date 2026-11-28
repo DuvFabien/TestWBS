@@ -1,11 +1,29 @@
 // Générateur du site WBS — aucune dépendance.
 // Usage : node site/build.mjs   → écrit les pages HTML dans public/
-import { mkdirSync, writeFileSync, readdirSync, statSync, rmSync } from "node:fs";
+import { mkdirSync, writeFileSync, readdirSync, statSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { NAV, FOOTER_LINKS, PAGES, PARTNERS, INSTAGRAM, CONTACT_EMAIL, PRESS } from "./content.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const PHOTOS = existsSync(join(ROOT, "site", "photos.json")) ? JSON.parse(readFileSync(join(ROOT, "site", "photos.json"), "utf8")) : {};
+
+// <picture> responsive (WebP + JPEG), crédit en surimpression
+function picture(slug, { sizes = "100vw", eager = false, cls = "", caption = "" } = {}) {
+  const ph = PHOTOS[slug];
+  if (!ph) throw new Error(`Photo inconnue : ${slug} (lancer python3 site/photos.py)`);
+  const set = (ext) => ph.widths.map((w) => `/img/photos/${slug}-${w}.${ext} ${w}w`).join(", ");
+  const mid = ph.widths.find((w) => w >= 1280) || ph.widths[ph.widths.length - 1];
+  const h = Math.round((ph.h * mid) / ph.w);
+  return `<figure class="photo ${cls}">
+    <picture>
+      <source type="image/webp" srcset="${set("webp")}" sizes="${sizes}">
+      <img src="/img/photos/${slug}-${mid}.jpg" srcset="${set("jpg")}" sizes="${sizes}" width="${mid}" height="${h}" alt="${esc(ph.alt)}"${eager ? ` fetchpriority="high"` : ` loading="lazy"`} decoding="async">
+    </picture>
+    <small class="photo__credit">© ${esc(ph.credit)}</small>
+    ${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}
+  </figure>`;
+}
 const OUT = join(ROOT, "public");
 const ASSET_V = Date.now().toString(36);
 
@@ -142,6 +160,16 @@ function section(s, page) {
     case "contact":
       return wrap(JOINDRE);
 
+    case "photo":
+      return `<section class="section section--photo${s.dark ? " section--dark" : ""}"><div class="wrap">${picture(s.src, { sizes: "(max-width: 1192px) 100vw, 1160px", caption: s.caption, cls: "photo--wide" })}</div></section>`;
+
+    case "gallery":
+      return wrap(head(s, dark) + `<div class="gallery">${s.items.map((it) => {
+        const ph = PHOTOS[it.src];
+        const tall = ph && ph.h > ph.w;
+        return picture(it.src, { sizes: "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 390px", caption: it.caption, cls: tall ? "photo--tall" : "" });
+      }).join("")}</div>`);
+
     case "raw":
       return `<section class="section section--raw">${s.html}</section>`;
 
@@ -187,12 +215,15 @@ function pageHero(p) {
   </section>`;
   const crumbs = p.crumb ? `<nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a>${p.crumb.map((c, i) => i === p.crumb.length - 1 ? `<span aria-current="page">${esc(c)}</span>` : `<span>${esc(c)}</span>`).join("")}</nav>` : "";
   return `
-  <section class="phero${p.legal ? " phero--small" : ""}">
-    <div class="wrap">
+  <section class="phero${p.legal ? " phero--small" : ""}${p.image ? " phero--image" : ""}">
+    <div class="wrap${p.image ? " phero__grid" : ""}">
+      <div class="phero__text">
       ${crumbs}
       <h1 class="phero__title">${esc(p.title)}</h1>
       ${p.lead ? `<p class="phero__lead">${esc(p.lead)}</p>` : ""}
       ${p.status ? `<p class="phero__status">Statut ${statusPill(p.status)}</p>` : ""}
+      </div>
+      ${p.image ? picture(p.image, { sizes: "(max-width: 860px) 100vw, 560px", eager: true, cls: "phero__photo" }) : ""}
     </div>
     ${p.legal ? "" : WAVES("waves--small")}
   </section>`;

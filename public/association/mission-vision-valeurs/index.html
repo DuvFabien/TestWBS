@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=mwyz2jhd">
+<link rel="stylesheet" href="/styles.css?v=mx0fnwvj">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -45,12 +45,22 @@
 </header>
 <main id="contenu">
 
-  <section class="phero">
-    <div class="wrap">
+  <section class="phero phero--image">
+    <div class="wrap phero__grid">
+      <div class="phero__text">
       <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>L’association</span><span aria-current="page">Mission, vision &amp; valeurs</span></nav>
       <h1 class="phero__title">Oser sa propre aventure</h1>
       <p class="phero__lead">Un premier pas peut changer le regard que l’on porte sur soi.</p>
       
+      </div>
+      <figure class="photo phero__photo">
+    <picture>
+      <source type="image/webp" srcset="/img/photos/gaby-portrait-640.webp 640w, /img/photos/gaby-portrait-1280.webp 1280w, /img/photos/gaby-portrait-1920.webp 1920w" sizes="(max-width: 860px) 100vw, 560px">
+      <img src="/img/photos/gaby-portrait-1280.jpg" srcset="/img/photos/gaby-portrait-640.jpg 640w, /img/photos/gaby-portrait-1280.jpg 1280w, /img/photos/gaby-portrait-1920.jpg 1920w" sizes="(max-width: 860px) 100vw, 560px" width="1280" height="854" alt="Portrait de profil de Gabriela en montagne, lunettes relevées sur la tête" fetchpriority="high" decoding="async">
+    </picture>
+    <small class="photo__credit">© Delphine Danielou</small>
+    
+  </figure>
     </div>
     <div class="waves waves--small" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path class="w-terra" d="M0 40 C 260 10, 480 60, 760 110 C 980 150, 1200 150, 1440 140 L1440 160 L0 160 Z"/><path class="w-olive" d="M0 160 L0 150 C 400 150, 700 110, 1000 80 C 1200 60, 1340 50, 1440 46 L1440 160 Z"/><path class="w-green" d="M0 110 C 300 130, 600 150, 900 140 C 1150 132, 1320 110, 1440 100 L1440 160 L0 160 Z"/></svg></div>
   </section>
@@ -111,7 +121,7 @@
     </div>
   </div>
 </footer>
-<script src="/agenda.js?v=mwyz2jhd"></script>
-<script src="/main.js?v=mwyz2jhd"></script>
+<script src="/agenda.js?v=mx0fnwvj"></script>
+<script src="/main.js?v=mx0fnwvj"></script>
 </body>
 </html>

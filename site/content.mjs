@@ -111,6 +111,7 @@ export const PAGES = [
         { h: "Ta place est là", p: "Tu regardes les sommets avec l’envie d’y aller, sans toujours savoir par où commencer ? Ou tu cours déjà avec un nouveau projet en tête ? Chez Women Beyond Summits, nous voulons faire de cette envie un point de départ et créer les occasions d’avancer ensemble." },
         { h: "L’aventure se construit ensemble", p: "Découvrir les sentiers, apprendre, partager l’effort et se surprendre un peu. Puis transmettre cette confiance à d’autres, notamment aux plus jeunes. C’est ainsi que nous souhaitons faire grandir WBS, en prenant soin des montagnes qui nous accueillent." },
       ] },
+      { kind: "photo", src: "gaby-vallee", caption: "Grande Traversée du Mercantour, septembre 2026" },
       { kind: "cards", kicker: "L’esprit du groupe", title: "On part ensemble",
         lead: "Le plaisir d’avancer commence par la façon de faire groupe.",
         items: [
@@ -120,6 +121,7 @@ export const PAGES = [
         ],
         buttons: [{ label: "Trouver ma prochaine sortie", href: L.agenda }],
       },
+      { kind: "photo", src: "arrivee-menton", caption: "L’équipe d’assistance et les pacers à l’arrivée, à Menton" },
       { kind: "agenda", sand: true, kicker: "Agenda", title: "Les prochains rendez-vous", limit: 3,
         empty: "Notre programme se prépare. En attendant sa publication, retrouve les nouvelles du collectif sur Instagram ou écris-nous pour nous faire part de tes envies.",
         buttons: [{ label: "Voir l’Agenda", href: L.agenda }] },
@@ -145,7 +147,7 @@ export const PAGES = [
 
   // ================================================================ L'ASSOCIATION
   {
-    path: "/association/", nav: "association",
+    path: "/association/", nav: "association", image: "vallon",
     crumb: ["L’association", "Présentation"],
     title: "La montagne, c’est aussi pour toi",
     lead: "Une envie de liberté. Des femmes qui se rencontrent. Des aventures à faire grandir.",
@@ -175,6 +177,7 @@ export const PAGES = [
         { h: "Notre histoire", p: "Au départ, il y a une envie de traverser le Mercantour. Puis des personnes qui répondent présentes, des mains tendues et une équipe qui se forme. Cette énergie collective a donné à WBS son premier élan et l’envie de poursuivre l’histoire avec d’autres femmes." },
         { h: "Le bureau", p: "Gabriela Aramayo, présidente, porte le développement de l’association. Fanny, trésorière, et Mathilde, secrétaire, contribuent à faire vivre le projet et à organiser sa suite." },
       ] },
+      { kind: "photo", src: "arrivee-menton", caption: "Celles et ceux qui ont porté la traversée, réunis à l’arrivée à Menton" },
       { kind: "team", items: [
         { name: "Gabriela Aramayo", role: "Présidente" },
         { name: "Fanny", role: "Trésorière" },
@@ -189,7 +192,7 @@ export const PAGES = [
     cta: { buttons: [{ label: "Joindre WBS", href: L.contact }, { label: "Nos partenaires", href: "/association/partenaires/", ghost: true }] },
   },
   {
-    path: "/association/mission-vision-valeurs/", nav: "association",
+    path: "/association/mission-vision-valeurs/", nav: "association", image: "gaby-portrait",
     crumb: ["L’association", "Mission, vision & valeurs"],
     title: "Oser sa propre aventure",
     lead: "Un premier pas peut changer le regard que l’on porte sur soi.",
@@ -210,7 +213,7 @@ export const PAGES = [
     cta: { buttons: [{ label: "Découvrir nos actions", href: L.actions }, { label: "Explorer nos engagements", href: L.engagements, ghost: true }] },
   },
   {
-    path: "/association/engagements/", nav: "association",
+    path: "/association/engagements/", nav: "association", image: "vallon-vertical",
     crumb: ["L’association", "Nos engagements"],
     title: "Des aventures ancrées dans les Alpes",
     lead: "Nos engagements pour les femmes et les territoires.",
@@ -229,7 +232,7 @@ export const PAGES = [
     cta: { buttons: [{ label: "Découvrir Éducation & transmission", href: L.education }, { label: "Nos partenaires", href: "/association/partenaires/", ghost: true }] },
   },
   {
-    path: "/association/cap-2026-2028/", nav: "association",
+    path: "/association/cap-2026-2028/", nav: "association", image: "torrent",
     crumb: ["L’association", "Cap 2026–2028"],
     title: "Le Mercantour était un début",
     lead: "Notre ambition : que cette première aventure en fasse naître beaucoup d’autres.",
@@ -243,7 +246,7 @@ export const PAGES = [
     cta: { buttons: [{ label: "Suivre les prochains rendez-vous", href: L.agenda }] },
   },
   {
-    path: "/association/partenaires/", nav: "association",
+    path: "/association/partenaires/", nav: "association", image: "refuge",
     crumb: ["L’association", "Nos partenaires"],
     title: "À nos côtés pour faire avancer les projets",
     lead: "Une aventure se construit avec des personnes et des structures qui choisissent d’y contribuer.",
@@ -264,7 +267,7 @@ export const PAGES = [
 
   // ================================================================ NOS ACTIONS
   {
-    path: "/actions/", nav: "actions",
+    path: "/actions/", nav: "actions", image: "cretes",
     crumb: ["Nos actions", "Vue d’ensemble"],
     title: "Et toi, quelle sera ta prochaine aventure ?",
     lead: "Un premier sentier, une rencontre ou un projet qui te fait vibrer.",
@@ -289,7 +292,7 @@ export const PAGES = [
     cta: { buttons: [{ label: "Voir l’Agenda", href: L.agenda }, { label: "Découvrir nos aventures", href: L.aventures, ghost: true }] },
   },
   {
-    path: "/actions/sorties-mensuelles/", nav: "actions", status: "En préparation",
+    path: "/actions/sorties-mensuelles/", nav: "actions", status: "En préparation", image: "gaby-course",
     crumb: ["Nos actions", "Sorties mensuelles"],
     title: "Un premier pas. Et déjà une rencontre.",
     lead: "Viens pour les sentiers. Découvre aussi la force du groupe.",
@@ -321,7 +324,7 @@ export const PAGES = [
     cta: { buttons: [{ label: "Être informée du programme", href: c("activite") }, { label: "Consulter l’Agenda", href: L.agenda, ghost: true }] },
   },
   {
-    path: "/actions/aventures/", nav: "actions",
+    path: "/actions/aventures/", nav: "actions", image: "lac",
     crumb: ["Nos actions", "Aventures & traversées"],
     title: "Et si ton idée devenait une aventure ?",
     lead: "Les grands projets commencent parfois par une envie que l’on ose partager.",
@@ -335,7 +338,7 @@ export const PAGES = [
     cta: { buttons: [{ label: "Découvrir Mercantour 2026", href: L.mercantour }, { label: "Proposer une idée", href: c("autre"), ghost: true }] },
   },
   {
-    path: "/actions/mercantour-2026/", nav: "actions", status: "Réalisé",
+    path: "/actions/mercantour-2026/", nav: "actions", status: "Réalisé", image: "arrivee-cocteau",
     crumb: ["Nos actions", "Aventures & traversées", "Mercantour 2026"],
     title: "Une traversée. Le début d’une histoire.",
     lead: "Du Mercantour à WBS, une même envie : oser et donner envie d’oser.",
@@ -346,6 +349,12 @@ export const PAGES = [
         { h: "D’Entraunes à Menton", p: "Du 16 au 19 septembre 2026, Gabriela a parcouru la Grande Traversée du Mercantour avec une équipe d’assistance et de pacers. Cette aventure a établi la première référence féminine supported, validée le 21 septembre 2026." },
         { h: "Une aventure portée ensemble", p: "Les bénévoles, les accompagnantes et accompagnants, les refuges et les partenaires ont rendu cette traversée possible. Leurs présences et leurs gestes font pleinement partie de son histoire." },
         { h: "Ce que nous voulons transmettre", p: "Une aventure peut laisser bien plus que des souvenirs : l’envie de recommencer, la confiance d’oser et le désir de transmettre. C’est cet élan que WBS souhaite partager à travers les carnets et le documentaire Mercantour, autrement." },
+      ] },
+      { kind: "gallery", kicker: "En images", title: "Quatre jours dans le Mercantour", items: [
+        { src: "vallon" }, { src: "gaby-portrait" }, { src: "vallon-vertical" }, { src: "cretes" },
+        { src: "lac" }, { src: "drapeaux" }, { src: "chamois" }, { src: "gaby-course" },
+        { src: "torrent" }, { src: "refuge" }, { src: "pancarte" }, { src: "gaby-vallee" },
+        { src: "arrivee-menton", caption: "L’arrivée à Menton, avec l’équipe d’assistance et les pacers" },
       ] },
       { kind: "names", kicker: "Merci", title: "Ils ont soutenu la traversée", groups: [
         { h: "Les refuges", items: GTM_REFUGES },
@@ -382,7 +391,7 @@ export const PAGES = [
     cta: { buttons: [{ label: "Organiser une intervention", href: c("intervention") }] },
   },
   {
-    path: "/actions/proteger-la-montagne/", nav: "actions", status: "Envisagé · dès 2027",
+    path: "/actions/proteger-la-montagne/", nav: "actions", status: "Envisagé · dès 2027", image: "chamois",
     crumb: ["Nos actions", "Protéger la montagne"],
     title: "Ce qui nous émerveille mérite notre attention",
     lead: "Apprendre à regarder la montagne, c’est déjà commencer à en prendre soin.",
@@ -412,7 +421,7 @@ export const PAGES = [
     cta: { buttons: [{ label: "Proposer une rencontre", href: c("intervention") }, { label: "Voir les prochaines dates", href: L.agenda, ghost: true }] },
   },
   {
-    path: "/actions/cooperation-alpine/", nav: "actions", status: "Envisagé · dès 2027",
+    path: "/actions/cooperation-alpine/", nav: "actions", status: "Envisagé · dès 2027", image: "drapeaux",
     crumb: ["Nos actions", "Coopération alpine"],
     title: "Les Alpes nous relient",
     lead: "D’une vallée à l’autre, des rencontres qui donnent une autre dimension à l’aventure.",
@@ -426,7 +435,7 @@ export const PAGES = [
     cta: { buttons: [{ label: "Échanger sur un projet commun", href: c("partenariat") }] },
   },
   {
-    path: "/actions/sport-feminin-sante/", nav: "actions", status: "En préparation",
+    path: "/actions/sport-feminin-sante/", nav: "actions", status: "En préparation", image: "gaby-vallee",
     crumb: ["Nos actions", "Sport féminin & santé"],
     title: "Trouver sa place, écouter son corps",
     lead: "Avancer avec ses questions, partager ses expériences et prendre confiance.",
@@ -460,7 +469,7 @@ export const PAGES = [
 
   // ================================================================ JOURNAL
   {
-    path: "/journal/", nav: "journal",
+    path: "/journal/", nav: "journal", image: "pancarte",
     crumb: ["Le journal WBS"],
     title: "Des histoires qui donnent envie d’oser",
     lead: "Les sommets se racontent. Les doutes, les rencontres et les petits pas aussi.",
@@ -478,7 +487,7 @@ export const PAGES = [
     cta: { buttons: [{ label: "Suivre le journal sur Instagram", href: INSTAGRAM, ext: true }] },
   },
   {
-    path: "/journal/documentaire/", nav: "journal", status: "En cours",
+    path: "/journal/documentaire/", nav: "journal", status: "En cours", image: "trio",
     crumb: ["Le journal WBS", "Documentaire"],
     title: "Mercantour, autrement",
     lead: "Oser. Se dépasser. Transmettre.",
@@ -554,6 +563,8 @@ export const PAGES = [
   <p>Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis — cloudflare.com</p>
   <h2>Propriété intellectuelle</h2>
   <p>Les textes, photos, logos et visuels de ce site appartiennent à Women Beyond Summits ou à leurs auteurs. Toute reproduction sans autorisation est interdite.</p>
+  <h2>Crédits photos</h2>
+  <p>Photographies de la Grande Traversée du Mercantour 2026 : © Delphine Danielou. Toute reproduction ou réutilisation nécessite l’accord de la photographe.</p>
   <h2>Données personnelles</h2>
   <p>Voir la <a href="/confidentialite/">politique de confidentialité</a>.</p>
 </div>` }],

@@ -566,3 +566,40 @@ a.joindre__card:hover { transform: translateY(-3px); }
   .cal__go, .cal__muted { grid-column: 2; }
 }
 .partner { align-content: start; }
+
+/* ============================================================ Photos */
+.photo { position: relative; margin: 0; }
+.photo picture, .photo img { display: block; width: 100%; height: auto; }
+.photo img { border-radius: var(--radius); background: var(--sand); }
+.photo__credit {
+  position: absolute; right: 10px; bottom: 10px; z-index: 1;
+  font-size: .7rem; font-weight: 600; letter-spacing: .02em; line-height: 1;
+  color: #fff; background: rgba(16, 32, 20, .55); padding: 5px 8px; border-radius: 6px;
+  backdrop-filter: blur(4px); pointer-events: none;
+}
+.photo figcaption { margin-top: 10px; font-family: var(--f-hand); font-size: 1.35rem; line-height: 1.25; color: var(--olive); }
+.photo figcaption ~ .photo__credit, .photo:has(figcaption) .photo__credit { bottom: auto; top: 10px; }
+.section--dark .photo figcaption { color: rgba(239,233,222,.8); }
+
+/* Bandeau photo pleine largeur */
+.section--photo { padding: clamp(32px, 5vw, 64px) 0; }
+.photo--wide img { aspect-ratio: 21 / 9; object-fit: cover; }
+@media (max-width: 700px) { .photo--wide img { aspect-ratio: 4 / 3; } }
+
+/* Hero de page avec photo */
+.phero__grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.phero__photo img { aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 30px 50px -30px rgba(23,41,27,.55); }
+.phero--image .phero__title { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+.phero--image { padding-bottom: clamp(90px, 11vw, 140px); }
+@media (min-width: 861px) { .phero__photo { transform: rotate(1.2deg); } }
+@media (max-width: 860px) {
+  .phero__grid { grid-template-columns: 1fr; }
+  .phero__photo img { aspect-ratio: 3 / 2; }
+}
+
+/* Galerie */
+.gallery { columns: 3 300px; column-gap: 16px; margin-top: 36px; }
+.gallery .photo { break-inside: avoid; margin-bottom: 16px; }
+.gallery .photo img { border-radius: 14px; }
+.section--dark .gallery .photo figcaption { color: rgba(239,233,222,.8); }
+.gallery .photo--tall img { aspect-ratio: 3 / 4; object-fit: cover; }

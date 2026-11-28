@@ -14,6 +14,8 @@ Arborescence et textes : « WBS_Arborescence_Detaillee_V2 » et « WBS_Textes_Si
 | `public/styles.css` | Styles et couleurs (identité tirée du dossard) |
 | `public/main.js` | Menus, affichage de l'agenda, formulaire de contact |
 
+Photos : originaux dans `site/photos-src/` (non versionnés), liste et textes alternatifs dans `site/photos.py`. `python3 site/photos.py` crée les versions web (WebP + JPEG, sans métadonnées) dans `public/img/photos/`.
+
 Les fichiers `public/**/index.html` sont **générés** : ne pas les modifier à la main.
 Après un changement de texte : `node site/build.mjs`, puis commit/push.
 
