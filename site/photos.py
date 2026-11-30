@@ -31,7 +31,7 @@ PHOTOS = {
     "pancarte": ("FKT_Mercantour_2026_05_DD_0007.jpg", "Pancarte dessinée à la main : « Gaby, Titan du Mercantour »", DD),
     "drapeaux": ("FKT_Mercantour_2026_03_DD_0004.jpg", "Drapeaux italien et occitan accrochés à un refuge", DD),
     "chamois": ("FKT_Mercantour_2026_04_DD_0011.jpg", "Trois chamois dans un pierrier, dans la brume", DD),
-    "trio": ("FKT_Mercantour_2026_06_DD_0003.jpg", "Trois femmes souriantes, enlacées, pendant le tournage du documentaire", DD),
+    "trio": ("FKT_Mercantour_2026_06_DD_0003.jpg", "Fanny, Gabriela et Mathilde, le bureau de WBS, souriantes et enlacées pendant un tournage", DD),
     "gaby-vallee": ("FKT_Mercantour_2026_01_DD_0006.jpg", "Gabriela de dos, face aux sommets éclairés par le soleil couchant", DD),
     "torrent": ("FKT_Mercantour_2026_01_DD_0003.jpg", "Torrent caillouteux entre les mélèzes", DD),
     "refuge": ("FKT_Mercantour_2026_03_DD_0001.jpg", "Intérieur chaleureux d’un refuge, comptoir décoré", DD),

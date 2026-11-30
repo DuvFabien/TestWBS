@@ -186,6 +186,7 @@ export const PAGES = [
         { name: "Carole", role: "Responsable communication" },
         { name: "Fabien", role: "Webmaster" },
       ] },
+      { kind: "photo", src: "trio", caption: "Le bureau : Fanny (trésorière), Gabriela (présidente) et Mathilde (secrétaire)" },
       { kind: "rows", items: [
         { h: "Toutes celles et ceux qui font WBS", p: "Bénévoles, pacers, partenaires et proches : leurs contributions donnent vie aux aventures. Nous souhaitons faire grandir cette communauté et ouvrir de nouvelles possibilités à d’autres femmes." },
       ] },
@@ -524,7 +525,7 @@ export const PAGES = [
           "Les Trail Running Awards sont une soirée annuelle, organisée par Mile & Stone, qui récompense les personnes et les structures qui font avancer le trail running : performance, innovation et engagement pour la communauté.",
           "Women Beyond Summits y est candidate dans la catégorie Prix de l’impact positif, pour la Grande Traversée du Mercantour de Gabriela : la première référence féminine supported sur l’itinéraire, portée par une équipe de pacers, d’assistance et de refuges, et le point de départ d’actions pour donner à d’autres femmes la confiance d’oser.",
         ],
-        image: "trio",
+        image: "trio", caption: "Fanny, Gabriela et Mathilde, le bureau de WBS",
         buttons: [{ label: "Voir notre candidature", href: TRA_URL, ext: true, light: true }] },
       { kind: "press", title: "Revue de presse" },
     ],
