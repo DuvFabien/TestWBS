@@ -524,7 +524,7 @@ export const PAGES = [
           "Les Trail Running Awards sont une soirée annuelle, organisée par Mile & Stone, qui récompense les personnes et les structures qui font avancer le trail running : performance, innovation et engagement pour la communauté.",
           "Women Beyond Summits y est candidate dans la catégorie Prix de l’impact positif, pour la Grande Traversée du Mercantour de Gabriela : la première référence féminine supported sur l’itinéraire, portée par une équipe de pacers, d’assistance et de refuges, et le point de départ d’actions pour donner à d’autres femmes la confiance d’oser.",
         ],
-        image: "gaby-vallee",
+        image: "trio",
         buttons: [{ label: "Voir notre candidature", href: TRA_URL, ext: true, light: true }] },
       { kind: "press", title: "Revue de presse" },
     ],
