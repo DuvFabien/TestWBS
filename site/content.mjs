@@ -4,11 +4,12 @@
 
 export const INSTAGRAM = "https://www.instagram.com/womenbeyondsummits/";
 // Adresse e-mail de l'association (affichée sur la page « Joindre WBS »). Laisser vide tant qu'elle n'est pas fixée.
-export const CONTACT_EMAIL = "";
+export const CONTACT_EMAIL = "womenbeyondsummits@gmail.com";
 
 export const FKT_URL = "https://fastestknowntime.com/fkt/gabriela-aramayo-grande-traversee-du-mercantour-2026-09-19";
 export const DELPHINE_INSTA = "https://share.google/kLb6wpuAWGffZQ6hv";
 export const TEASER_VIMEO = "1178825365";
+export const TRA_URL = "https://www.trailrunningawards.com/candidats/women-beyond-summits-grande-traversee-mercantour-fkt";
 
 // Revue de presse (page Mercantour + Talks & actualités)
 export const PRESS = [
@@ -361,8 +362,8 @@ export const PAGES = [
         { h: "Les bergers", items: GTM_BERGERS },
       ] },
       { kind: "video", dark: true, kicker: "Documentaire à venir", title: "Une traversée suivie par Delphine Danielou",
-        p: "La photographe et vidéaste Delphine Danielou a suivi la traversée de bout en bout. Elle prépare un documentaire sur cette aventure. En attendant, découvre le teaser « Pisse debout ! ».",
-        vimeo: TEASER_VIMEO, videoTitle: "Pisse debout ! — teaser",
+        p: "La photographe et vidéaste Delphine Danielou a suivi la traversée de bout en bout. Elle prépare un documentaire sur cette aventure. En attendant sa sortie, découvre son regard avec le teaser de « Pisse debout ! », un autre de ses documentaires, qui n’est pas consacré à la GTM.",
+        vimeo: TEASER_VIMEO, videoTitle: "Teaser de « Pisse debout ! », un autre documentaire de Delphine Danielou",
         buttons: [{ label: "Delphine Danielou sur Instagram", href: DELPHINE_INSTA, ext: true, light: true }, { label: "Le documentaire", href: L.doc, ghost: true }] },
       { kind: "press", kicker: "Revue de presse", title: "Ils en parlent" },
       { kind: "agenda", title: "Assister à une projection", types: ["projection"], limit: 3,
@@ -459,7 +460,7 @@ export const PAGES = [
       { kind: "agenda", id: "liste", view: "list",
         empty: "Notre programme se prépare. En attendant sa publication, retrouve les nouvelles du collectif sur Instagram ou écris-nous pour nous faire part de tes envies." },
       { kind: "rows", items: [
-        { h: "Et ensuite ?", p: "Un run est prévu le 8 mars, puis d’autres en avril, mai, septembre et octobre 2027. Les dates et les lieux seront annoncés ici et sur Instagram." },
+        { h: "Un run par mois", p: "En 2027, un run thématique par mois, le dimanche, chacun avec son objectif : découvrir le trail, travailler ses appuis, gagner en confiance en descente, en montée ou en endurance. Les lieux marqués « à confirmer » seront précisés ici et sur Instagram." },
         { h: "Trouve le rendez-vous qui te ressemble", p: "L’Agenda rassemble les prochaines occasions de découvrir WBS, de pratiquer et de participer à ses actions. Chaque événement précise son public et ses conditions de participation." },
         { h: "Avant de nous rejoindre", p: "Consulte la date, le lieu, le niveau éventuel, le matériel et les modalités d’inscription. Tu as une question ? Contacte-nous avant de réserver ta place." },
       ] },
@@ -494,11 +495,13 @@ export const PAGES = [
     sections: [
       { kind: "rows", items: [
         { h: "Une aventure humaine en montagne", p: "Le documentaire de Delphine Danielou prolonge le projet Mercantour 2026. Il raconte une aventure féminine et collective dans les paysages du Mercantour et des Alpes du Sud." },
-        { h: "Le regard de Delphine Danielou", p: "Photographe et vidéaste, Delphine a suivi toute la traversée. Le film est en cours de préparation ; un premier teaser, « Pisse debout ! », est déjà disponible." },
+        { h: "Le regard de Delphine Danielou", p: "Photographe et vidéaste, Delphine a suivi toute la traversée. Le documentaire Mercantour, autrement est en cours de préparation. En attendant, tu peux découvrir son travail avec « Pisse debout ! », un autre de ses films." },
         { h: "Du terrain à la rencontre", p: "Nous souhaitons faire vivre le film à travers des projections et des échanges autour du sport féminin, des territoires et de notre relation à la montagne." },
         { h: "Suivre le projet", p: "Les nouvelles du documentaire, les extraits disponibles et les dates de projection seront partagés ici et dans l’Agenda. Tu souhaites accueillir une projection-débat ? Écris-nous." },
       ] },
-      { kind: "video", vimeo: TEASER_VIMEO, videoTitle: "Pisse debout ! — teaser", title: "Le teaser",
+      { kind: "video", vimeo: TEASER_VIMEO, videoTitle: "Teaser de « Pisse debout ! », un autre documentaire de Delphine Danielou",
+        kicker: "Un autre film de Delphine", title: "« Pisse debout ! » — teaser",
+        lead: "Attention : ce teaser n’est pas celui du documentaire sur la GTM. C’est celui de « Pisse debout ! », un autre documentaire réalisé par Delphine Danielou, la vidéaste qui a suivi la traversée.",
         buttons: [{ label: "Delphine Danielou sur Instagram", href: DELPHINE_INSTA, ext: true }] },
       { kind: "agenda", title: "Prochaines projections", types: ["projection"], limit: 3,
         empty: "Les dates de projection seront annoncées ici dès qu’elles seront confirmées." },
@@ -516,6 +519,13 @@ export const PAGES = [
         { id: "actualites", h: "Actualités de l’association", p: "Nouveaux projets, rencontres et bilans : nous partageons ici ce qui fait avancer WBS et les prochaines occasions de participer." },
         { id: "presse", h: "On parle de nous", p: "Articles, interviews et reportages donnent d’autres regards sur nos aventures. Tu es journaliste ou tu prépares un sujet ? Contacte-nous pour échanger." },
       ] },
+      { kind: "award", kicker: "Trail Running Awards 2026", title: "WBS est candidate au Prix de l’impact positif",
+        p: [
+          "Les Trail Running Awards sont une soirée annuelle, organisée par Mile & Stone, qui récompense les personnes et les structures qui font avancer le trail running : performance, innovation et engagement pour la communauté.",
+          "Women Beyond Summits y est candidate dans la catégorie Prix de l’impact positif, pour la Grande Traversée du Mercantour de Gabriela : la première référence féminine supported sur l’itinéraire, portée par une équipe de pacers, d’assistance et de refuges, et le point de départ d’actions pour donner à d’autres femmes la confiance d’oser.",
+        ],
+        image: "gaby-vallee",
+        buttons: [{ label: "Voir notre candidature", href: TRA_URL, ext: true, light: true }] },
       { kind: "press", title: "Revue de presse" },
     ],
     cta: { buttons: [{ label: "Suivre les actualités", href: INSTAGRAM, ext: true }, { label: "Contacter WBS", href: c("presse"), ghost: true }] },

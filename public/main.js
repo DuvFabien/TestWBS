@@ -98,6 +98,8 @@
       '<div class="poster__date"><span class="poster__day">' + e._d.getDate() + (multi ? "–" + e._f.getDate() : "") + "</span>" +
         '<span class="poster__month">' + (multi && e._f.getMonth() !== e._d.getMonth() ? MOIS[e._d.getMonth()] + " → " + MOIS[e._f.getMonth()] : (multi ? "" : JOURS[e._d.getDay()] + " ") + MOIS[e._d.getMonth()]) + " " + e._d.getFullYear() + "</span></div>" +
       '<h3 class="poster__title">' + esc(e.titre) + "</h3>" +
+      (e.theme ? '<p class="poster__theme">' + esc(e.theme) + "</p>" : "") +
+      (e.objectif ? '<p class="poster__obj">' + esc(e.objectif) + "</p>" : "") +
       (meta.length ? '<p class="poster__meta">' + meta.join(" · ") + "</p>" : "") +
       (details.length ? '<ul class="poster__details">' + details.join("") + "</ul>" : "") +
       (stats.length ? '<div class="poster__stats">' + stats.join("") + "</div>" : "") +
@@ -134,6 +136,8 @@
         '<span class="cal__body"><span class="cal__tags"><span class="cal__type cal__type--' + esc(e.type) + '">' + esc(TYPES[e.type] || e.type) + "</span>" +
           (STATUTS[e.statut] ? '<span class="cal__statut cal__statut--' + esc(e.statut) + '">' + STATUTS[e.statut] + "</span>" : "") + "</span>" +
           '<span class="cal__title">' + esc(e.titre) + "</span>" +
+          (e.theme ? '<span class="cal__theme">' + esc(e.theme) + "</span>" : "") +
+          (e.objectif || e.terrain ? '<span class="cal__obj">' + [e.objectif, e.terrain].filter(Boolean).map(esc).join(" · ") + "</span>" : "") +
           (meta.length ? '<span class="cal__meta">' + meta.join(" · ") + "</span>" : "") + "</span>" +
         link + "</li>";
     });

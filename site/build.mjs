@@ -121,6 +121,12 @@ function section(s, page) {
       return wrap(`<div class="video"><div class="video__text">${head(s, dark)}<p>${esc(s.p)}</p>${buttons(s.buttons)}</div>${frame}</div>`);
     }
 
+    case "award":
+      return `<section class="section section--award"><div class="wrap"><div class="award">
+        <div class="award__text">${head(s, true)}${s.p.map((t) => `<p>${esc(t)}</p>`).join("")}${buttons(s.buttons)}</div>
+        <div class="award__media">${picture(s.image, { sizes: "(max-width: 860px) 100vw, 520px", cls: "award__photo" })}<span class="award__badge" aria-hidden="true">Candidate<br><b>TRA 2026</b></span></div>
+      </div></div></section>`;
+
     case "press":
       return wrap(head(s, dark) + `<div class="press">${PRESS.map((a) => `
         <a class="press__item" href="${esc(a.href)}" target="_blank" rel="noopener">
